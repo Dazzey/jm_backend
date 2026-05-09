@@ -10,6 +10,13 @@ export default (appInfo: EggAppInfo) => {
   // add your egg config in here
   config.middleware = [ 'errorHandler', 'cors', 'auth' ];
 
+  (config as any).cluster = {
+    listen: {
+      port: Number(process.env.PORT || 7001),
+      hostname: process.env.HOST || '0.0.0.0',
+    },
+  };
+
   config.security = {
     csrf: {
       enable: false,
